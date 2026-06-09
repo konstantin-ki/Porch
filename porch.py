@@ -1,4 +1,9 @@
 import math
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
 '''
 def angleH(len,wid,dia,shi):
 	A=wid-2*shi                            #Ширина крыльца без бруса
