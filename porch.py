@@ -30,19 +30,20 @@ def angleH(len,wid,dia,shi):
 	print("     ")
 	print(f"Угол спила горизонтальной диагональной доски в градусах: {alpha}")
 '''
-def angleV(lend,wid,dia,shi,V):
+def angleV(wid,shi,V):
 	A=wid-2*shi#Ширина крыльца без бруса
 	B=V-shi
 	radDeg=math.pi/180
 	alpha=round(math.atan(B/A)/radDeg,2)
 	print("     ")
 	print(f"Угол спила вертикальной диагональной доски в градусах: {alpha}")	
-def lens(lend,wid2):
-	c=lend/wid2
-	c=math.ceil(c)
-	print(f"Количество досок на верхнем уровне: {c}")
+def lens(lend,wid,wid2):
+	c=lend//wid2
+	print(f"Количество досок для ступенек на верхнем уровне: {c-2}")
 	lend=c*wid2
 	print(f"Ширина верхнего уровня(округлённая):{lend}")
+	c=c*wid
+	print(f"Общая длина досок для ступенек: {c}")
 
 def count():
 	cond=input("Включить ручной ввод переменных(напишите 1): ")
@@ -57,10 +58,10 @@ def count():
 	else:
 		lend=1500     #Длина крыльца от дома
 		wid=1500      #Ширина прохода
-		wid2=75       #Ширина верхней ступенбки
+		wid2=75       #Ширина досок для ступенек
 		dia=75        #Ширина диагональной доски
 		shi=100       #Ширина основного бруса
 		V= 750
-	angleV(lend,wid,dia,shi,V)
-	lens(lend,wid2)
+	angleV(wid,shi,V)
+	lens(lend,wid,wid2)
 count()
